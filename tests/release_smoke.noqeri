@@ -1,0 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+module quay_test
+
+export function quaySmoke(): bool {
+    let layout = AbiLayout { size: 64 as usize alignment: 8 as usize fields: 4 as usize }
+    return layoutValid(layout) && symbolNameValid(12 as usize) && abiAlignmentValid(16 as usize)
+}
