@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: Apache-2.0
+module quay
+
+record AbiLayout { size: usize alignment: usize fields: usize }
+
+export function abiSizeValid(size: usize): bool { return size > 0 as usize && size <= 1073741824 as usize }
+export function abiAlignmentValid(alignment: usize): bool { return alignment > 0 as usize && alignment <= 4096 as usize && (alignment & (alignment - 1 as usize)) == 0 as usize }
+export function fieldCountValid(fields: usize): bool { return fields <= 4096 as usize }
+export function layoutValid(layout: AbiLayout): bool { return abiSizeValid(layout.size) && abiAlignmentValid(layout.alignment) && fieldCountValid(layout.fields) }
+export function symbolNameValid(length: usize): bool { return length > 0 as usize && length <= 1024 as usize }
